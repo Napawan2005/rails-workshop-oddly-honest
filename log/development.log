@@ -1,0 +1,211 @@
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='OddlyHonest'*/[0m
+  [1m[35m (407.2ms)[0m  [1m[35mCREATE DATABASE "oddly_honest_development" ENCODING = 'unicode' /*application='OddlyHonest'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='OddlyHonest'*/[0m
+  [1m[35m (87.2ms)[0m  [1m[35mCREATE DATABASE "oddly_honest_test" ENCODING = 'unicode' /*application='OddlyHonest'*/[0m
+  [1m[35m (11.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='OddlyHonest'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='OddlyHonest'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7551123765231835845) /*application='OddlyHonest'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OddlyHonest'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='OddlyHonest'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.8ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-05-26 04:13:01.786933', '2026-05-26 04:13:01.786935') RETURNING "key" /*application='OddlyHonest'*/[0m
+Migrating to CreatePosts (20260526035951)
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mBEGIN /*application='OddlyHonest'*/[0m
+  [1m[35m (9.2ms)[0m  [1m[35mCREATE TABLE "posts" ("id" bigserial primary key, "title" character varying, "body" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='OddlyHonest'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.6ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260526035951') RETURNING "version" /*application='OddlyHonest'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='OddlyHonest'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7551123765231835845) /*application='OddlyHonest'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OddlyHonest'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='OddlyHonest'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='OddlyHonest'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='OddlyHonest'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='OddlyHonest'*/[0m
+Started GET "/posts" for ::1 at 2026-05-26 11:19:31 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OddlyHonest'*/[0m
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "posts" LIMIT 1 /*action='index',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:15
+  Rendered posts/index.html.erb within layouts/application (Duration: 24.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 34.1ms | GC: 0.0ms)
+Completed 200 OK in 93ms (Views: 27.7ms | ActiveRecord: 13.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:21:06 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OddlyHonest'*/[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 3.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:35 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.9ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 3.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:36 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:36 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:36 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:37 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.1ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:37 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-26 11:36:37 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::SchemaMigration Load (1.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='OddlyHonest'*/[0m
+Started GET "/" for ::1 at 2026-05-26 11:41:00 +0700
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/bam/.rbenv/versions/3.4.2/lib/ruby/gems/3.4.0/gems/railties-8.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.2ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/port" for ::1 at 2026-05-26 11:41:08 +0700
+  
+ActionController::RoutingError (No route matches [GET] "/port"):
+  
+Started GET "/favicon.ico" for ::1 at 2026-05-26 11:41:08 +0700
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/post" for ::1 at 2026-05-26 11:41:17 +0700
+  
+ActionController::RoutingError (No route matches [GET] "/post"):
+  
+Started GET "/posts" for ::1 at 2026-05-26 11:41:38 +0700
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "posts" LIMIT 1 /*action='index',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:15
+  Rendered posts/index.html.erb within layouts/application (Duration: 25.3ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 37.7ms | GC: 2.3ms)
+Completed 200 OK in 70ms (Views: 31.7ms | ActiveRecord: 10.4ms (1 query, 0 cached) | GC: 3.8ms)
+
+
+Started GET "/posts/new" for ::1 at 2026-05-26 11:41:39 +0700
+Processing by PostsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/new.html.erb within layouts/application
+  Rendered posts/_form.html.erb (Duration: 41.0ms | GC: 13.8ms)
+  Rendered posts/new.html.erb within layouts/application (Duration: 42.5ms | GC: 14.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 43.3ms | GC: 14.6ms)
+Completed 200 OK in 56ms (Views: 44.3ms | ActiveRecord: 3.9ms (0 queries, 0 cached) | GC: 17.2ms)
+
+
+Started POST "/posts" for ::1 at 2026-05-26 11:41:51 +0700
+Processing by PostsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "post" => {"title" => "Hello world", "body" => "kiki"}, "commit" => "Create Post"}
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*action='create',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:27:in 'block in PostsController#create'
+  [1m[36mPost Create (6.2ms)[0m  [1m[32mINSERT INTO "posts" ("title", "body", "created_at", "updated_at") VALUES ('Hello world', 'kiki', '2026-05-26 04:41:51.343304', '2026-05-26 04:41:51.343304') RETURNING "id" /*action='create',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:27:in 'block in PostsController#create'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='create',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:27:in 'block in PostsController#create'
+Redirected to http://localhost:3000/posts/1
+↳ app/controllers/posts_controller.rb:28:in 'block (2 levels) in PostsController#create'
+Completed 302 Found in 18ms (ActiveRecord: 7.6ms (1 query, 0 cached) | GC: 6.0ms)
+
+
+Started GET "/posts/1" for ::1 at 2026-05-26 11:41:51 +0700
+Processing by PostsController#show as TURBO_STREAM
+  Parameters: {"id" => "1"}
+  [1m[36mPost Load (0.4ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = 1 LIMIT 1 /*action='show',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:63:in 'PostsController#set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.2ms | GC: 0.0ms)
+  Rendered posts/show.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.8ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 4.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 5.6ms)
+
+
+Started GET "/posts/1/edit" for ::1 at 2026-05-26 11:41:55 +0700
+Processing by PostsController#edit as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mPost Load (0.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = 1 LIMIT 1 /*action='edit',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:63:in 'PostsController#set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/edit.html.erb within layouts/application
+  Rendered posts/_form.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered posts/edit.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.0ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 2.5ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/posts/1" for ::1 at 2026-05-26 11:41:56 +0700
+Processing by PostsController#show as HTML
+  Parameters: {"id" => "1"}
+  [1m[36mPost Load (0.5ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = 1 LIMIT 1 /*action='show',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:63:in 'PostsController#set_post'
+  Rendering layout layouts/application.html.erb
+  Rendering posts/show.html.erb within layouts/application
+  Rendered posts/_post.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered posts/show.html.erb within layouts/application (Duration: 2.3ms | GC: 1.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.0ms | GC: 1.2ms)
+Completed 200 OK in 7ms (Views: 3.4ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 1.2ms)
+
+
+Started DELETE "/posts/1" for ::1 at 2026-05-26 11:42:00 +0700
+Processing by PostsController#destroy as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "id" => "1"}
+  [1m[36mPost Load (0.5ms)[0m  [1m[34mSELECT "posts".* FROM "posts" WHERE "posts"."id" = 1 LIMIT 1 /*action='destroy',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:63:in 'PostsController#set_post'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='destroy',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:52:in 'PostsController#destroy'
+  [1m[36mPost Destroy (2.4ms)[0m  [1m[31mDELETE FROM "posts" WHERE "posts"."id" = 1 /*action='destroy',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:52:in 'PostsController#destroy'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='destroy',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/controllers/posts_controller.rb:52:in 'PostsController#destroy'
+Redirected to http://localhost:3000/posts
+↳ app/controllers/posts_controller.rb:55:in 'block (2 levels) in PostsController#destroy'
+Completed 303 See Other in 13ms (ActiveRecord: 3.7ms (2 queries, 0 cached) | GC: 1.9ms)
+
+
+Started GET "/posts" for ::1 at 2026-05-26 11:42:00 +0700
+Processing by PostsController#index as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "posts" LIMIT 1 /*action='index',application='OddlyHonest',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:15
+  Rendered posts/index.html.erb within layouts/application (Duration: 1.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.5ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 2.5ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
